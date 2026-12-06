@@ -1,0 +1,260 @@
+/* ============================================================
+   Cyberpark · NFC 巡检点
+   配色跟站上一致：蓝 #1976D2 → 粉 #F06292，强调色青 #00FFFF
+   ============================================================ */
+
+:root {
+  --nfc-bg: #0e1016;
+  --nfc-panel: #161a22;
+  --nfc-panel-2: #1c212b;
+  --nfc-line: #262c38;
+  --nfc-text: #e7eaf0;
+  --nfc-muted: #8b93a5;
+  --nfc-ok: #3ddc97;
+  --nfc-warn: #f5c451;
+  --nfc-bad: #ff6273;
+  --nfc-idle: #5b6478;
+  --nfc-accent: #00ffff;
+  --nfc-blue: #1976d2;
+  --nfc-pink: #f06292;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(900px 480px at 50% -8%, #19202e 0%, var(--nfc-bg) 58%) no-repeat, var(--nfc-bg);
+  color: var(--nfc-text);
+  font: 15px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.nfc-page { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+
+/* ---------------- 顶栏 ---------------- */
+
+.nfc-top {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--nfc-line);
+  margin-bottom: 20px;
+}
+
+.nfc-home {
+  color: var(--nfc-muted); text-decoration: none; font-size: 13px;
+  padding: 5px 10px; border: 1px solid var(--nfc-line); border-radius: 999px;
+}
+.nfc-home:hover { color: var(--nfc-accent); border-color: var(--nfc-accent); }
+
+.nfc-brand {
+  margin-left: auto; font-size: 13px; letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--nfc-blue), var(--nfc-pink));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------------- 通用 ---------------- */
+
+.nfc-loading, .nfc-empty { color: var(--nfc-muted); text-align: center; padding: 40px 0; }
+
+.nfc-title { font-size: 20px; font-weight: 650; margin: 4px 0 14px; letter-spacing: .5px; }
+.nfc-sub { color: var(--nfc-muted); font-size: 13px; margin: -8px 0 16px; }
+
+.nfc-muted { color: var(--nfc-muted); }
+
+.nfc-btn {
+  display: inline-block; text-decoration: none; border: 0; cursor: pointer;
+  background: linear-gradient(90deg, var(--nfc-blue), var(--nfc-pink));
+  color: #0b0d12; font-weight: 650; font-size: 15px;
+  padding: 12px 26px; border-radius: 10px;
+  font-family: inherit;
+}
+.nfc-btn:hover { filter: brightness(1.08); }
+.nfc-btn.ghost {
+  background: transparent; color: var(--nfc-muted);
+  border: 1px solid var(--nfc-line); font-weight: 500;
+}
+.nfc-btn.ghost:hover { color: var(--nfc-text); border-color: var(--nfc-muted); }
+
+.nfc-mini {
+  font-size: 12px; color: var(--nfc-muted); text-decoration: none;
+  border: 1px solid var(--nfc-line); border-radius: 6px;
+  padding: 3px 9px; background: transparent; cursor: pointer; font-family: inherit;
+}
+.nfc-mini:hover { color: var(--nfc-accent); border-color: var(--nfc-accent); }
+
+/* ---------------- 回执 ---------------- */
+
+.nfc-receipt { text-align: center; padding: 34px 8px 10px; }
+
+.nfc-mark {
+  width: 92px; height: 92px; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 2px solid var(--nfc-line);
+  font-size: 52px; line-height: 1; color: var(--nfc-muted);
+}
+.nfc-receipt.ok .nfc-mark {
+  color: var(--nfc-ok); border-color: rgba(61, 220, 151, .45);
+  box-shadow: 0 0 46px rgba(61, 220, 151, .16);
+}
+.nfc-receipt.dup .nfc-mark { color: var(--nfc-warn); border-color: rgba(245, 196, 81, .45); }
+.nfc-receipt.bad .nfc-mark { color: var(--nfc-bad); border-color: rgba(255, 98, 115, .45); }
+
+.nfc-flag {
+  display: inline-block; margin: 0 0 6px;
+  font-size: 12px; letter-spacing: 3px; color: var(--nfc-muted);
+}
+.nfc-receipt.ok .nfc-flag { color: var(--nfc-ok); }
+.nfc-receipt.dup .nfc-flag { color: var(--nfc-warn); }
+
+.nfc-rname { font-size: 22px; font-weight: 650; margin: 0 0 4px; }
+.nfc-rstate { font-size: 17px; margin: 0 0 4px; }
+.nfc-rtime {
+  font-size: 30px; letter-spacing: 1px; margin: 8px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.nfc-rnote { color: var(--nfc-muted); margin: 6px 0; }
+.nfc-rmeta { color: var(--nfc-muted); font-size: 12px; margin-top: 10px; }
+
+.nfc-actions {
+  display: flex; gap: 10px; justify-content: center;
+  margin-top: 26px; flex-wrap: wrap;
+}
+
+/* ---------------- 令牌设置 ---------------- */
+
+.nfc-setup {
+  background: var(--nfc-panel);
+  border: 1px solid var(--nfc-line);
+  border-left: 3px solid var(--nfc-warn);
+  border-radius: 12px;
+  padding: 18px 18px 20px;
+  margin: 10px 0 0;
+}
+.nfc-setup h2 { font-size: 16px; margin: 0 0 8px; }
+.nfc-setup p { color: var(--nfc-muted); font-size: 13px; margin: 6px 0; }
+.nfc-setup ol { color: var(--nfc-muted); font-size: 13px; padding-left: 20px; margin: 8px 0; }
+.nfc-setup code {
+  background: var(--nfc-panel-2); padding: 1px 6px; border-radius: 4px;
+  color: var(--nfc-accent); font-family: Consolas, monospace; font-size: 12px;
+}
+
+.nfc-token-row { display: flex; gap: 8px; margin-top: 12px; }
+
+.nfc-token-row input {
+  flex: 1; min-width: 0;
+  background: var(--nfc-panel-2); border: 1px solid var(--nfc-line);
+  border-radius: 8px; padding: 10px 12px; color: var(--nfc-text);
+  font-family: Consolas, monospace; font-size: 13px;
+}
+.nfc-token-row input:focus { outline: none; border-color: var(--nfc-accent); }
+
+/* ---------------- 统计 ---------------- */
+
+.nfc-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.nfc-stat {
+  font-size: 12px; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid var(--nfc-line); background: var(--nfc-panel);
+  color: var(--nfc-muted);
+}
+.nfc-stat.ok { color: var(--nfc-ok); border-color: rgba(61, 220, 151, .3); }
+.nfc-stat.warn { color: var(--nfc-warn); border-color: rgba(245, 196, 81, .3); }
+.nfc-stat.bad { color: var(--nfc-bad); border-color: rgba(255, 98, 115, .3); }
+
+/* ---------------- 点位卡片 ---------------- */
+
+.nfc-cards { display: grid; gap: 12px; }
+@media (min-width: 640px) { .nfc-cards { grid-template-columns: 1fr 1fr; } }
+
+.nfc-card {
+  background: var(--nfc-panel);
+  border: 1px solid var(--nfc-line);
+  border-left: 3px solid var(--nfc-idle);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.nfc-card.ok { border-left-color: var(--nfc-ok); }
+.nfc-card.warn { border-left-color: var(--nfc-warn); }
+.nfc-card.bad { border-left-color: var(--nfc-bad); }
+
+.nfc-card-top { display: flex; align-items: center; gap: 9px; }
+
+.nfc-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--nfc-idle); flex: none; }
+.nfc-card.ok .nfc-dot { background: var(--nfc-ok); box-shadow: 0 0 0 3px rgba(61, 220, 151, .14); }
+.nfc-card.warn .nfc-dot { background: var(--nfc-warn); box-shadow: 0 0 0 3px rgba(245, 196, 81, .14); }
+.nfc-card.bad .nfc-dot { background: var(--nfc-bad); box-shadow: 0 0 0 3px rgba(255, 98, 115, .16); }
+
+.nfc-name { font-weight: 600; }
+
+.nfc-badge {
+  margin-left: auto; font-size: 12px; padding: 2px 9px; border-radius: 999px;
+  background: var(--nfc-panel-2); color: var(--nfc-muted); white-space: nowrap;
+}
+.nfc-card.ok .nfc-badge { color: var(--nfc-ok); background: rgba(61, 220, 151, .1); }
+.nfc-card.warn .nfc-badge { color: var(--nfc-warn); background: rgba(245, 196, 81, .1); }
+.nfc-card.bad .nfc-badge { color: var(--nfc-bad); background: rgba(255, 98, 115, .1); }
+
+.nfc-detail { color: var(--nfc-muted); font-size: 13px; margin: 8px 0 0; }
+.nfc-meta-line { color: #5f6879; font-size: 12px; margin: 6px 0 0; }
+
+/* ---------------- 做卡 ---------------- */
+
+.nfc-maker {
+  background: var(--nfc-panel);
+  border: 1px solid var(--nfc-line);
+  border-left: 3px solid var(--nfc-accent);
+  border-radius: 12px;
+  padding: 16px 18px 18px;
+  margin: 24px 0 8px;
+}
+.nfc-maker h2 { font-size: 15px; margin: 0 0 6px; }
+.nfc-maker p { color: var(--nfc-muted); font-size: 13px; margin: 0 0 4px; }
+.nfc-maker code { color: var(--nfc-accent); font-family: Consolas, monospace; font-size: 12px; }
+
+/* ---------------- 记录表 ---------------- */
+
+.nfc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+.nfc-table th {
+  text-align: left; color: var(--nfc-muted); font-weight: 500;
+  font-size: 12px; padding: 8px 6px; border-bottom: 1px solid var(--nfc-line);
+}
+.nfc-table td { padding: 9px 6px; border-bottom: 1px solid rgba(38, 44, 56, .6); }
+.nfc-table td.t { color: var(--nfc-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nfc-table tr.voided td { opacity: .42; text-decoration: line-through; }
+
+/* ---------------- 写卡地址 ---------------- */
+
+.nfc-write { margin-top: 26px; }
+
+.nfc-write summary {
+  cursor: pointer; color: var(--nfc-muted); font-size: 13px;
+  padding: 10px 0; border-top: 1px solid var(--nfc-line);
+}
+.nfc-write summary:hover { color: var(--nfc-text); }
+
+.nfc-url {
+  display: block; margin: 6px 0;
+  background: var(--nfc-panel-2); border: 1px solid var(--nfc-line);
+  border-radius: 8px; padding: 8px 10px;
+  font-family: Consolas, monospace; font-size: 12px;
+  color: var(--nfc-accent); overflow-wrap: anywhere;
+}
+.nfc-url-row { display: flex; align-items: center; gap: 8px; }
+.nfc-url-row .nfc-url { flex: 1; margin: 0; }
+
+.nfc-section-h { font-size: 15px; font-weight: 600; margin: 22px 0 8px; }
+
+/* ---------------- 提示条 ---------------- */
+
+.nfc-note {
+  border: 1px solid var(--nfc-line); border-left: 3px solid var(--nfc-accent);
+  background: var(--nfc-panel); border-radius: 8px;
+  padding: 10px 14px; font-size: 13px; color: var(--nfc-muted);
+  margin: 14px 0;
+}
+.nfc-note b { color: var(--nfc-text); font-weight: 600; }
+
+.nfc-foot {
+  text-align: center; color: #4b5364; font-size: 11px;
+  padding: 26px 0 10px;
+}
