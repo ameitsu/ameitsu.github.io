@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STY-S1 · Model Card | Ameitsu Cyberpark</title>
+<meta name="description" content="STY-S1 —— Cyberpark 出品的校园对话大模型 Model Card。">
+<meta name="author" content="STY">
+<meta name="theme-color" content="#06121f">
+<style>
+  :root {
+    --sy-bg: #06121f;
+    --sy-panel: rgba(10, 26, 44, .82);
+    --sy-line: rgba(0, 229, 255, .18);
+    --sy-cyan: #00e5ff;
+    --sy-blue: #4c9aff;
+    --sy-pink: #ff5fa2;
+    --sy-dim: #7d95b3;
+    --sy-text: #cfe6ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #03080f;
+    color: var(--sy-text);
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Noto Sans Mono CJK SC", monospace;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 28px 14px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .sty1-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(0,229,255,.045) 1px, transparent 1px) 0 0 / 100% 34px,
+      linear-gradient(90deg, rgba(0,229,255,.045) 1px, transparent 1px) 0 0 / 34px 100%,
+      radial-gradient(1200px 600px at 15% -10%, rgba(25,118,210,.35), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(240,98,146,.20), transparent 60%),
+      #06121f;
+    border: 1px solid var(--sy-line);
+    box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,229,255,.05);
+  }
+  .sty1-head { padding: 34px 30px 24px; border-bottom: 1px solid var(--sy-line); position: relative; }
+  .sty1-kicker { font-size: 11px; letter-spacing: .42em; color: var(--sy-cyan); text-transform: uppercase; }
+  .sty1-title {
+    font-size: 46px; font-weight: 800; letter-spacing: .04em; margin: 10px 0 4px; line-height: 1.05;
+    background: linear-gradient(92deg, #7fd6ff 0%, #00e5ff 38%, #ff5fa2 75%, #ffb3d6 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(0,229,255,.25));
+  }
+  .sty1-sub { font-size: 13px; color: var(--sy-dim); letter-spacing: .08em; }
+  .sty1-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .sty1-pill { font-size: 11px; padding: 4px 10px; border: 1px solid var(--sy-line); border-radius: 999px; color: #9fe8ff; background: rgba(0,229,255,.06); }
+  .sty1-pill.pink { color: #ffb3d6; border-color: rgba(255,95,162,.35); background: rgba(255,95,162,.08); }
+  .sty1-pill.green { color: #9dffcf; border-color: rgba(60,255,160,.3); background: rgba(60,255,160,.07); }
+  .sty1-status { position: absolute; right: 28px; top: 30px; display: flex; align-items: center; gap: 7px; font-size: 11px; color: #9dffcf; }
+  .sty1-dot { width: 8px; height: 8px; border-radius: 50%; background: #3cffa0; box-shadow: 0 0 10px #3cffa0; animation: sy1pulse 1.6s infinite; }
+  @keyframes sy1pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  .sty1-body { padding: 26px 28px 30px; }
+  .sty1-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 8px 0 26px; }
+  .sty1-kpi { border: 1px solid var(--sy-line); background: var(--sy-panel); border-radius: 12px; padding: 14px 16px; position: relative; overflow: hidden; }
+  .sty1-kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--sy-cyan), var(--sy-pink)); }
+  .sty1-kpi .k { font-size: 10px; letter-spacing: .2em; color: var(--sy-dim); }
+  .sty1-kpi .v { font-size: 26px; font-weight: 800; color: #ecfbff; margin-top: 2px; text-shadow: 0 0 16px rgba(0,229,255,.35); }
+  .sty1-kpi .u { font-size: 11px; color: var(--sy-dim); margin-left: 4px; }
+  .sty1-h { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: .04em; margin: 30px 0 12px; color: #e9fbff; }
+  .sty1-h::before { content: "▍"; color: var(--sy-cyan); text-shadow: 0 0 12px var(--sy-cyan); }
+  .sty1-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+  .sty1-table th, .sty1-table td { border: 1px solid var(--sy-line); padding: 9px 12px; text-align: left; vertical-align: top; }
+  .sty1-table th { background: rgba(0,229,255,.07); font-weight: 600; color: #a9f4ff; letter-spacing: .06em; }
+  .sty1-table td:first-child { color: #8fb4d8; }
+  .sty1-table tr:nth-child(even) td { background: rgba(255,255,255,.015); }
+  .sty1-mono { font-family: ui-monospace, Consolas, monospace; color: #9fe8ff; }
+  .sty1-note { font-size: 12px; color: var(--sy-dim); margin-top: 8px; }
+  .sty1-card { border: 1px solid var(--sy-line); background: var(--sy-panel); border-radius: 12px; padding: 16px 18px; font-size: 13.5px; }
+  .sty1-card code { background: rgba(0,229,255,.08); border: 1px solid var(--sy-line); border-radius: 5px; padding: 1px 6px; color: #9fe8ff; }
+  .sty1-cta { display: block; text-align: center; text-decoration: none; margin-top: 30px; padding: 18px 20px; border-radius: 14px; font-size: 17px; font-weight: 800; letter-spacing: .06em; color: #04121e;
+    background: linear-gradient(92deg, #00e5ff, #4c9aff 45%, #ff5fa2);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 12px 40px rgba(0,229,255,.28);
+    transition: transform .15s, box-shadow .15s; }
+  .sty1-cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 18px 50px rgba(255,95,162,.35); }
+  .sty1-foot { margin-top: 22px; font-size: 11px; color: var(--sy-dim); letter-spacing: .05em; text-align: center; }
+  .sty1-scan { height: 3px; width: 100%; background: linear-gradient(90deg, transparent, #00e5ff, transparent); background-size: 200px 100%; animation: sy1scan 3.4s linear infinite; margin-top: 6px; }
+  @keyframes sy1scan { 0% { background-position: -200px 0; } 100% { background-position: 100% 0; } }
+  @media (max-width: 640px) {
+    .sty1-title { font-size: 32px; }
+    .sty1-status { position: static; margin-top: 10px; }
+    .sty1-body { padding: 20px 16px; }
+    .sty1-head { padding: 24px 18px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="sty1-wrap">
+  <div class="sty1-head">
+    <div class="sty1-kicker">AMEITSU CYBERPARK · MODEL CARD</div>
+    <h1 class="sty1-title">STY-S1</h1>
+    <div class="sty1-sub">校园对话大模型 · v1.0 · 2026-12-22 发布</div>
+    <div class="sty1-status"><span class="sty1-dot"></span>ONLINE · 正在说梦话</div>
+    <div class="sty1-pills">
+      <span class="sty1-pill">7B</span>
+      <span class="sty1-pill">MoE</span>
+      <span class="sty1-pill">4K context</span>
+      <span class="sty1-pill pink">SFT + RLHF</span>
+      <span class="sty1-pill green">非公开数据集</span>
+    </div>
+  </div>
+  <div class="sty1-body">
+
+    <div class="sty1-grid">
+      <div class="sty1-kpi"><div class="k">参数总量</div><div class="v">7B</div><div class="u">（大部分还在 GC 里）</div></div>
+      <div class="sty1-kpi"><div class="k">上下文</div><div class="v">4K</div><div class="u">tokens</div></div>
+      <div class="sty1-kpi"><div class="k">StaminaEval</div><div class="v">14.4</div><div class="u">自建 · 越低越困</div></div>
+      <div class="sty1-kpi"><div class="k">SleepEval</div><div class="v">9.1</div><div class="u">自建 · 凌晨崩</div></div>
+    </div>
+
+    <div class="sty1-h">概述</div>
+    <div class="sty1-card">
+      STY-S1 是 Cyberpark 导师团队自研的新一代对话大模型，定位为「懂校园、懂算法题、也懂你什么时候想睡觉」的通用语言模型。它不参与参数规模的军备竞赛——它追求的是：<b>每一条回答，都能在宿舍断网前送到。</b>
+      <div class="sty1-note">训练数据全部来自真实生活。没有一条来自公开数据集——公开数据集要在晚上十点以后才能下载，那个时间一般都睡了。</div>
+    </div>
+
+    <div class="sty1-h">架构</div>
+    <table class="sty1-table">
+      <tr><th>项目</th><th>参数</th></tr>
+      <tr><td>架构</td><td>Dense + MoE 混血（Dense 部分由 STY 本人手写）</td></tr>
+      <tr><td>参数总规模</td><td>约 7B（实际权重文件 2.3GB，因为大部分参数还在 gc 里没回收）</td></tr>
+      <tr><td>层数</td><td>12 层（再往上加，显卡会开始喘）</td></tr>
+      <tr><td>上下文长度</td><td>4K（超过 4K 的，我们建议直接开一个新对话）</td></tr>
+      <tr><td>注意力机制</td><td>GQA（Grouped Query Attention，群里问了一遍才发现组里没人知道）</td></tr>
+      <tr><td>训练数据</td><td>我们的博客、我们的课表、我们的作息</td></tr>
+    </table>
+
+    <div class="sty1-h">训练方法</div>
+    <div class="sty1-card">
+      STY-S1 采用<b>「睡前监督微调 + 早起强化学习」</b>的两阶段训练。<br><br>
+      · <b>SFT 阶段</b>：每天睡前半小时，用当天的经验教训做微调。<br>
+      · <b>RLHF 阶段</b>：早上起来，<b>用起床气做人类反馈</b>。<br>
+      · 我们的 reward model 就是第二天的自己：如果第二天醒来觉得昨晚的回答还行，就给个正分。
+      <div class="sty1-note">这套方法的缺点也很明显：同一个问题，早八问和晚八问，回答质量是不一样的。</div>
+    </div>
+
+    <div class="sty1-h">能力评测</div>
+    <table class="sty1-table">
+      <tr><th>基准</th><th>STY-S1</th><th>说明</th></tr>
+      <tr><td>C-Eval</td><td class="sty1-mono">68.2</td><td>中文选择题没做过</td></tr>
+      <tr><td>GSM8K</td><td class="sty1-mono">71.5</td><td>数学还行，逻辑一般</td></tr>
+      <tr><td>HumanEval</td><td class="sty1-mono">55.3</td><td>写代码靠的是背，不是会</td></tr>
+      <tr><td><b>StaminaEval</b>（自建）</td><td class="sty1-mono">14.4</td><td>连续对话超过 20 轮就开始打哈欠</td></tr>
+      <tr><td><b>SleepEval</b>（自建）</td><td class="sty1-mono">9.1</td><td>凌晨时段的回答准确率下降 34%</td></tr>
+    </table>
+    <div class="sty1-note">最后两项是团队最引以为傲的指标——因为别的模型不测这个。</div>
+
+    <div class="sty1-h">订阅方案</div>
+    <table class="sty1-table">
+      <tr><th>套餐</th><th>价格</th><th>内容</th><th>备注</th></tr>
+      <tr><td>Free</td><td>免费</td><td>每天 20 次对话</td><td>凌晨 2 点后不提供服务</td></tr>
+      <tr><td>Lite</td><td>¥19/月</td><td>无限对话</td><td>高峰期排队，排队时间按「等外卖」计</td></tr>
+      <tr><td>Pro</td><td>¥99/月</td><td>优先响应 + 长上下文</td><td>可以问「我为什么不开心」</td></tr>
+      <tr><td>Enterprise</td><td>¥999/月</td><td>独立部署 + 私有化</td><td>意味着 STY 亲自上岗</td></tr>
+    </table>
+    <div class="sty1-note">Enterprise 套餐不含人力成本——因为 STY 不是人力，是学生。</div>
+
+    <div class="sty1-h">API 价格</div>
+    <table class="sty1-table">
+      <tr><th>项目</th><th>价格</th></tr>
+      <tr><td>输入</td><td class="sty1-mono">¥0.002 / 千 tokens</td></tr>
+      <tr><td>输出</td><td class="sty1-mono">¥0.006 / 千 tokens</td></tr>
+      <tr><td>「我不知道」</td><td class="sty1-mono">免费</td></tr>
+      <tr><td>「我应该早点睡的」</td><td class="sty1-mono">免费，但会写进你的日志</td></tr>
+      <tr><td>请求超过上下文</td><td class="sty1-mono">自动截断，不另行通知</td></tr>
+    </table>
+    <div class="sty1-note">上下文超了，我们不会报错。我们会把前面的内容悄悄忘掉。跟人一样。</div>
+
+    <div class="sty1-h">局限性</div>
+    <div class="sty1-card">
+      · 不建议在考试周使用——它自己也在复习。<br>
+      · 训练数据截止到上周四。周五的事它不知道，因为那天事情多。<br>
+      · 不支持多模态：你发图给它，它会说「图我看了，挺好的」。<br>
+      · 对「我该怎么办」这种问题，回答往往很哲学。
+    </div>
+
+    <div class="sty1-h">致谢</div>
+    <div class="sty1-card">
+      感谢母后提供电费。<br>
+      感谢宿舍提供算力。<br>
+      感谢 Clare 在凌晨两点还帮我们看日志。
+      <div class="sty1-note">……这一条是真的。</div>
+    </div>
+
+    <a class="sty1-cta" href="/sty-s1/key/">▸ 领取免费 API 密钥</a>
+
+    <div class="sty1-scan"></div>
+    <div class="sty1-foot">AMEITSU CYBERPARK · STY-S1 · 站庆抽象节目 · 本页面纯属虚构</div>
+  </div>
+</div>
+</body>
+</html>

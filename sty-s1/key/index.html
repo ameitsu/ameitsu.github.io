@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>领取免费 API 密钥 | STY-S1 · Ameitsu Cyberpark</title>
+<meta name="description" content="领取你的 STY-S1 免费 API 密钥。">
+<meta name="author" content="STY">
+<meta name="theme-color" content="#06121f">
+<style>
+  :root {
+    --sy-panel: rgba(10, 26, 44, .82);
+    --sy-line: rgba(0, 229, 255, .18);
+    --sy-cyan: #00e5ff;
+    --sy-pink: #ff5fa2;
+    --sy-dim: #7d95b3;
+    --sy-text: #cfe6ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #03080f;
+    color: var(--sy-text);
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Noto Sans Mono CJK SC", monospace;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 28px 14px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .sty1k-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(0,229,255,.045) 1px, transparent 1px) 0 0 / 100% 34px,
+      linear-gradient(90deg, rgba(0,229,255,.045) 1px, transparent 1px) 0 0 / 34px 100%,
+      radial-gradient(1200px 600px at 15% -10%, rgba(25,118,210,.35), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(240,98,146,.20), transparent 60%),
+      #06121f;
+    border: 1px solid var(--sy-line);
+    box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,229,255,.05);
+  }
+  .sty1k-head { padding: 34px 30px 22px; border-bottom: 1px solid var(--sy-line); }
+  .sty1k-kicker { font-size: 11px; letter-spacing: .42em; color: var(--sy-cyan); }
+  .sty1k-title {
+    font-size: 36px; font-weight: 800; margin: 10px 0 4px; letter-spacing: .04em;
+    background: linear-gradient(92deg, #7fd6ff 0%, #00e5ff 38%, #ff5fa2 75%, #ffb3d6 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(0,229,255,.25));
+  }
+  .sty1k-sub { font-size: 13px; color: var(--sy-dim); }
+  .sty1k-body { padding: 24px 28px 30px; }
+  .sty1k-step { font-size: 12px; color: var(--sy-cyan); letter-spacing: .24em; margin: 26px 0 10px; }
+  .sty1k-btn {
+    display: block; width: 100%; text-align: center; cursor: pointer; border: none;
+    font-family: inherit; margin-top: 8px; padding: 18px 20px; border-radius: 14px;
+    font-size: 17px; font-weight: 800; letter-spacing: .06em; color: #04121e;
+    background: linear-gradient(92deg, #00e5ff, #4c9aff 45%, #ff5fa2);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 12px 40px rgba(0,229,255,.28);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .sty1k-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 18px 50px rgba(255,95,162,.35); }
+  .sty1k-btn:disabled { opacity: .6; cursor: default; transform: none; }
+  .sty1k-code {
+    margin-top: 16px; border: 1px solid var(--sy-line); background: rgba(0,10,20,.7);
+    border-radius: 12px; padding: 18px 18px; font-size: 13px; word-break: break-all;
+    white-space: pre-wrap; color: #9fe8ff; min-height: 70px; display: none; letter-spacing: .02em;
+  }
+  .sty1k-code.on { display: block; animation: sy1kfade .35s ease; }
+  @keyframes sy1kfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .sty1k-copy {
+    margin-top: 10px; display: none; cursor: pointer; border: 1px solid var(--sy-line);
+    background: rgba(0,229,255,.08); color: #9fe8ff; font-family: inherit; font-size: 12px;
+    padding: 8px 14px; border-radius: 9px; letter-spacing: .08em;
+  }
+  .sty1k-copy.on { display: inline-block; }
+  .sty1k-copy:hover { background: rgba(0,229,255,.16); }
+  .sty1k-warn {
+    margin-top: 18px; font-size: 11.5px; color: var(--sy-dim); line-height: 1.9;
+    border-left: 3px solid var(--sy-pink); padding-left: 12px;
+  }
+  .sty1k-warn b { color: #ffb3d6; }
+  .sty1k-back { display: inline-block; margin-top: 26px; font-size: 12px; color: var(--sy-dim); text-decoration: none; letter-spacing: .06em; }
+  .sty1k-back:hover { color: var(--sy-cyan); }
+  .sty1k-scan { height: 3px; width: 100%; background: linear-gradient(90deg, transparent, #00e5ff, transparent); background-size: 200px 100%; animation: sy1kscan 3.4s linear infinite; }
+  @keyframes sy1kscan { 0% { background-position: -200px 0; } 100% { background-position: 100% 0; } }
+  @media (max-width: 640px) {
+    .sty1k-title { font-size: 26px; }
+    .sty1k-body { padding: 18px 16px; }
+    .sty1k-head { padding: 24px 18px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="sty1k-wrap">
+  <div class="sty1k-head">
+    <div class="sty1k-kicker">AMEITSU CYBERPARK · API KEY</div>
+    <h1 class="sty1k-title">领取免费 API 密钥</h1>
+    <div class="sty1k-sub">STY-S1 · 学生专享 · 每日 20 次</div>
+  </div>
+  <div class="sty1k-body">
+    <div class="sty1k-step">STEP 01 · 点击领取</div>
+    <button type="button" class="sty1k-btn" id="sty1k-claim">▸ 生成我的 API Key</button>
+
+    <div class="sty1k-step">STEP 02 · 密钥</div>
+    <div class="sty1k-code" id="sty1k-code"></div>
+    <button type="button" class="sty1k-copy" id="sty1k-copy">复制密钥</button>
+
+    <div class="sty1k-warn">
+      <b>安全提示：</b>密钥采用 <b>FROST-256</b> 加密。请勿在公共场所展示——虽然它其实只是一段冷笑话，但被别人看到还是很冷。<br>
+      密钥一经生成，<b>不可撤销</b>。删掉也没用，它会记住。<br>
+      凌晨 2 点后不提供服务，密钥会进入「休眠」状态。
+    </div>
+
+    <a class="sty1k-back" href="/sty-s1/">← 返回 MODEL CARD</a>
+    <div class="sty1k-scan" style="margin-top:22px"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 密钥 = sty-s1-v1- + UUID(8-4-4-4-12) + - + 校验段(8)
+  // UUID 的 32 位十六进制 = 8 个 UTF-16 码元（一个字 4 位）
+  var KEY_RE = /^sty-s1-v1-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[0-9a-f]{8}$/;
+  var JOKE_LEN = 8;
+
+  function hex8(str) {
+    var s = '';
+    for (var i = 0; i < JOKE_LEN; i++) {
+      var h = (str.charCodeAt(i) || 0).toString(16);
+      while (h.length < 4) h = '0' + h;
+      s += h;
+    }
+    return s.toLowerCase();
+  }
+  function uuidOf(hex32) {
+    return hex32.slice(0, 8) + '-' + hex32.slice(8, 12) + '-' + hex32.slice(12, 16) + '-' + hex32.slice(16, 20) + '-' + hex32.slice(20, 32);
+  }
+  function makeKey(joke) {
+    var padded = (joke + '        ').slice(0, JOKE_LEN);
+    var hex = hex8(padded);
+    var h = 0;
+    for (var i = 0; i < hex.length; i++) h = (h * 31 + hex.charCodeAt(i)) | 0;
+    var tail = (h >>> 0).toString(16).padStart(8, '0');
+    return 'sty-s1-v1-' + uuidOf(hex) + '-' + tail;
+  }
+  function decodeKey(key) {
+    if (!KEY_RE.test(key)) return null;
+    var hex = key.slice(9, 45).replace(/-/g, '');
+    var out = '';
+    for (var i = 0; i + 4 <= hex.length; i += 4) {
+      var cp = parseInt(hex.slice(i, i + 4), 16);
+      if (!cp) break;
+      out += String.fromCharCode(cp);
+    }
+    out = out.replace(/\s+$/, '').trim();
+    return out || null;
+  }
+
+  var JOKES = [
+    '高等数学',
+    '大学物理',
+    '线性代数',
+    '蓝色理想',
+    '圆周率近似',
+    '薛定谔的猫',
+    '死循环',
+    '空指针异常',
+    '未定义行为',
+    '鸡兔同笼',
+    '递归',
+    '二进制的浪漫',
+    '哈希冲突',
+    '栈溢出',
+    '内联缓存',
+    '常量传播'
+  ];
+
+  var btn = document.getElementById('sty1k-claim');
+  var codeEl = document.getElementById('sty1k-code');
+  var copyEl = document.getElementById('sty1k-copy');
+  var current = null;
+
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    btn.textContent = '正在生成密钥……';
+    codeEl.classList.remove('on');
+    copyEl.classList.remove('on');
+    setTimeout(function () {
+      var joke = JOKES[Math.floor(Math.random() * JOKES.length)];
+      var key = makeKey(joke);
+      current = key;
+      codeEl.textContent = key;
+      codeEl.classList.add('on');
+      copyEl.classList.add('on');
+      btn.disabled = false;
+      btn.textContent = '▸ 再来一格（换一个笑话）';
+    }, 900);
+  });
+
+  copyEl.addEventListener('click', function () {
+    if (!current) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(current).then(function () {
+        copyEl.textContent = '已复制 · 祝你笑一个';
+        setTimeout(function () { copyEl.textContent = '复制密钥'; }, 1600);
+      });
+    }
+  });
+
+  // 自检用：把密钥还原成词
+  window.__sty1Decode = decodeKey;
+})();
+</script>
+</body>
+</html>
