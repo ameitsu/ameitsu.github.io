@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    
+    <meta name="author" content="STY">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
+
+                // Try immediately
+                if (addBodyClass()) return;
+
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://ameitsu.github.io/2026/12/27/moments-of-wonder/cat-take-flight/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+        
+        <meta name="description" content="Ameitsu Cyberpark, STY的赛博后花园。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CTF是Cat take flight的意思 | Moments of Wonder vol.19">
+<meta property="og:url" content="https://ameitsu.github.io/2026/12/27/moments-of-wonder/cat-take-flight/index.html">
+<meta property="og:site_name" content="Ameitsu Cyberpark">
+<meta property="og:description" content="Ameitsu Cyberpark, STY的赛博后花园。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.jpg">
+<meta property="article:published_time" content="2026-12-27T15:11:03.000Z">
+<meta property="article:modified_time" content="2026-12-27T15:12:43.403Z">
+<meta property="article:author" content="Ameitsu">
+<meta property="article:tag" content="原创">
+<meta property="article:tag" content="大学牲STY">
+<meta property="article:tag" content="学术">
+<meta property="article:tag" content="碎碎念">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.jpg">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.ico" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.ico">
+    <meta name="theme-color" content="#14213D">
+    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.ico">
+    <!--- Page Info-->
+    
+    <title>
+        
+            CTF是Cat take flight的意思 | Moments of Wonder vol.19 | Ameitsu Cyberpark
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+        
+            
+    
+            
+    
+            
+                
+                    <style>
+/* 脚注角标：与 Console 预览一致的橙色标注 */
+sup[id^="fnref:"] > a {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(194, 65, 12, .12);
+  color: #c2410c !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+sup[id^="fnref:"] > a > span {
+  color: inherit !important;
+}
+html.dark sup[id^="fnref:"] > a {
+  background: rgba(251, 146, 60, .18);
+  color: #fb923c !important;
+}
+</style>
+<style>
+/* 去掉导航栏的毛玻璃效果，让主题色直接显示 */
+.navbar-container {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+</style>
+
+                
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+        <link href="" rel="stylesheet">
+    
+    
+    
+    
+        
+<script src="/js/build/libs/anime.min.js"></script>
+
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"ameitsu.github.io","root":"/","language":"zh-CN","path":"search.json"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":false,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":true,"title":"推荐阅读","limit":6,"mobile_limit":2,"placeholder":"https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png","skip_dirs":[]}},"colors":{"primary":"#14213D","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":true,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":true,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.jpg","description":"Ameitsu Cyberpark, STY的赛博后花园。"},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img%E6%96%B0%E8%83%8C%E6%99%AF.jpg","dark":"https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img%E6%96%B0%E8%83%8C%E6%99%AF.jpg"},"title":"Cyberpark Nichome II","subtitle":{"text":["STY的赛博后花园~","这么近, 那么美, 看Cyberpark不后悔~","一元复始开新运","万象更新展宏图"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ameitsu"},{"icon":"fa-solid fa-at","url":"ameitsu@sina.com"},{"icon":"https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgbili.png","url":"https://space.bilibili.com/515002909?spm_id_from=333.1007.0.0"}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#C1121F","right":"#F4C430","transparency":"ff"},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"categories":{"path":"/categories","icon":"fa-solid fa-folder"},"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"about":{"path":"/about","icon":"fa-solid fa-user"},"chatbox":{"path":"/chatbox","icon":"fa-regular fa-comment"},"tags":{"path":"/tags","icon":"fa-solid fa-tags"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2023/1/21 19:30:00","statistics":true,"customize":"富强 民主 文明 和谐 自由 平等 公正 法治 爱国 敬业 诚信 友善","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2023/1/21 19:30:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Ameitsu Cyberpark" type="application/atom+xml">
+<link rel="stylesheet" href="/css/img-caption.css">
+</head>
+
+
+<body>
+	<div class="progress-bar-container">
+	
+	<span class="scroll-progress-bar"></span>
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<style>
+    :root {
+        --preloader-background-color: #fff;
+        --preloader-text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --preloader-background-color: #202124;
+            --preloader-text-color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --preloader-background-color: #fff;
+            --preloader-text-color: #000;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ml13 {
+            font-size: 2.6rem !important; /* Adjust this value as needed */
+        }
+    }
+
+    .preloader {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        padding: 12px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh; /* 'h-screen' is 100% of the viewport height */
+        background-color: var(--preloader-background-color);
+        z-index: 1100; /* 'z-[1100]' sets the z-index */
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .ml13 {
+        font-size: 3.2rem;
+        /* text-transform: uppercase; */
+        color: var(--preloader-text-color);
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-family: 'Chillax-Variable', sans-serif;
+        text-align: center;
+    }
+
+    .ml13 .word {
+        display: inline-flex;
+        flex-wrap: wrap;
+        white-space: nowrap;
+    }
+
+    .ml13 .letter {
+        display: inline-block;
+        line-height: 1em;
+    }
+</style>
+
+<div class="preloader">
+    <h2 class="ml13">
+        Ameitsu Cyberpark
+    </h2>
+    <script>
+        var textWrapper = document.querySelector('.ml13');
+        // Split text into words
+        var words = textWrapper.textContent.trim().split(' ');
+
+        // Clear the existing content
+        textWrapper.innerHTML = '';
+
+        // Wrap each word and its letters in spans
+        words.forEach(function(word) {
+            var wordSpan = document.createElement('span');
+            wordSpan.classList.add('word');
+            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
+            textWrapper.appendChild(wordSpan);
+            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
+        });
+
+        var animation = anime.timeline({ loop: true })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [20, 0],
+                translateZ: 0,
+                opacity: [0, 1],
+                filter: ['blur(5px)', 'blur(0px)'],
+                easing: "easeOutExpo",
+                duration: 1200,
+                delay: (el, i) => 300 + 20 * i,
+            })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [0, -20],
+                opacity: [1, 0],
+                filter: ['blur(0px)', 'blur(5px)'],
+                easing: "easeInExpo",
+                duration: 1000,
+                delay: (el, i) => 15 * i,
+                complete: function() {
+                    hidePreloader();
+                }
+            }, '-=700');
+
+
+        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
+
+        // If the theme status is not found in local storage, check the preferred color scheme
+        if (themeStatus === undefined || themeStatus === null) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                themeStatus = 'dark';
+            } else {
+                themeStatus = 'light';
+            }
+        }
+
+        // Now you can use the themeStatus variable in your code
+        if (themeStatus) {
+            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
+            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
+        } else {
+            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
+            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
+        });
+
+        function hidePreloader() {
+            var preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+                <a class="logo-image h-8 w-8 sm:w-10 sm:h-10 mr-3" href="/">
+                    <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgCPBK.jpg" class="w-full h-full rounded-xs">
+                </a>
+            
+            <a class="logo-title" href="/">
+                
+                Ameitsu Cyberpark
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    首页
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories"
+                                        >
+                                    <i class="fa-solid fa-folder fa-fw"></i>
+                                    分类
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives"
+                                        >
+                                    <i class="fa-regular fa-archive fa-fw"></i>
+                                    归档
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about"
+                                        >
+                                    <i class="fa-solid fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/chatbox"
+                                        >
+                                    <i class="fa-regular fa-comment fa-fw"></i>
+                                    CHATBOX
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/tags"
+                                        >
+                                    <i class="fa-solid fa-tags fa-fw"></i>
+                                    标签
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                首页
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories"
+                        >
+                            <span>
+                                分类
+                            </span>
+                            
+                                <i class="fa-solid fa-folder fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives"
+                        >
+                            <span>
+                                归档
+                            </span>
+                            
+                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-solid fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/chatbox"
+                        >
+                            <span>
+                                CHATBOX
+                            </span>
+                            
+                                <i class="fa-regular fa-comment fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/tags"
+                        >
+                            <span>
+                                标签
+                            </span>
+                            
+                                <i class="fa-solid fa-tags fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+
+            
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">57</div>
+        <div class="label text-third-text-color text-sm">标签</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">16</div>
+        <div class="label text-third-text-color text-sm">分类</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">141</div>
+        <div class="label text-third-text-color text-sm">文章</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">CTF是Cat take flight的意思 | Moments of Wonder vol.19</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgSTY.jpg">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">STY</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-27 23:11:03</span>
+        <span class="mobile">2026-12-27 23:11:03</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-27 23:12:43</span>
+            <span class="mobile">2026-12-27 23:12:43</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/Moments-of-Wonder/">Moments of Wonder</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E5%8E%9F%E5%88%9B/">原创</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%A4%A7%E5%AD%A6%E7%89%B2STY/">大学牲STY</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E7%A2%8E%E7%A2%8E%E5%BF%B5/">碎碎念</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%AD%A6%E6%9C%AF/">学术</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+        <span class="article-wordcount article-meta-item">
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>2.7k 字</span>
+        </span>
+    
+    
+        <span class="article-min2read article-meta-item">
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>9 分钟</span>
+        </span>
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img%E5%A4%B4%E5%9B%BE-MOW.png"
+                     
+                ></p>
+<h1 id="INTRODUCTION"><a href="#INTRODUCTION" class="headerlink" title="INTRODUCTION"></a>INTRODUCTION</h1><p>话说STY觉得自己的专业<sup id="fnref:1"><a href="#fn:1" rel="footnote"><span class="hint--top hint--error hint--medium hint--rounded hint--bounce" aria-label="即使我要从CS跳槽，也是这样
+">[1]</span></a></sup>和CTF比赛关系没有那么大，直到有人在学院群里面问有没有人愿意组队。本着有什么事梭哈一把的原则，我果断跟上去了。</p>
+<p>四员大将凑齐之后，周五早上大伙儿该开会了。简而言之——</p>
+<center ><i><b><font size = 30>0个人学过相关知识！</font></i></b></center>
+然后，额……就各自努力吧！
+
+<h1 id="啥是CTF"><a href="#啥是CTF" class="headerlink" title="啥是CTF"></a>啥是CTF</h1><p>CTF就是Capture the flag的意思<sup id="fnref:2"><a href="#fn:2" rel="footnote"><span class="hint--top hint--error hint--medium hint--rounded hint--bounce" aria-label="也可以解释为Cat takes flight，这就是标题的来历。谁不愿意看见小猫起飞？
+">[2]</span></a></sup>，是一种信息安全领域的竞赛。哪怕你没得奖，只要参加过，在一些企业面试里你就有了加分项，可见其含金量之高。我们准备参加的是长城杯，但考虑到这东西的校赛就选俩组晋级，我们进市赛基本上就没希望了，顶天冲冲校赛的奖。</p>
+<p>之所以叫Capture the flag，是因为比赛里每道题的主要目标就是获取一个关键的字符串，而这个字符串往往就以flag为名称。在我负责的逆向部分，flag有可能是程序里的一个字符串常量，也可能是一个自己输入的的字符串，输入之后可以让程序给出某种题目要求的输出。</p>
+<h1 id="逆向，爽！"><a href="#逆向，爽！" class="headerlink" title="逆向，爽！"></a>逆向，爽！</h1><p>逆向题目里，系统会给你一个程序，可能是Windows的exe也可能是Linux的ELF。得到程序后，一般而言要把它扔到Linux环境里面操作。</p>
+<p>对于简单的题目，可以直接利用Linux命令抠出来程序里的字符串作为参考，尤其是那些和flag、key之类看起来就长得像答案的字符串。但是最重要的，是用反编译抠出来汇编语言代码，一点点抠程序的行为，然后再对应成人话。<strong>我本来以为中考完之后不会再做三行对译了，直到……</strong></p>
+<p>所以说逆向题的一般流程就直接引出了我要学的一系列东西：</p>
+<ul>
+<li>首先，你怎么着也得学会基本的<strong>Linux指令</strong>吧！</li>
+<li>搞到汇编了，你也得读懂<strong>汇编语言</strong>吧！</li>
+<li>汇编语言可是直接操作内存的，<strong>内存结构</strong>也得搞清楚吧！</li>
+<li>最后，unix系统又和C语言是苦命鸳鸯，<strong>高级一点的C语言</strong>也得学。</li>
+</ul>
+<p>下面我将重点敲打一下汇编和内存结构。</p>
+<h1 id="汇编"><a href="#汇编" class="headerlink" title="汇编"></a>汇编</h1><p>这位更是重量级，IT界的小篆。之所以不是甲骨文，是因为机器码才算是甲骨文级别的，汇编显然还是高级一丢丢的。毕竟人类也可以读出来啊！</p>
+<p>但是上述的这种人类一般就是CTF选手，能读出来很大程度也靠脑补。下面是一段真实的汇编代码</p>
+<div class="code-container" data-rel="X86asm"><figure class="iseeu highlight x86asm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">40153b:       <span class="keyword">call</span>   <span class="number">0x402230</span></span><br><span class="line">  <span class="number">401540</span>:       <span class="keyword">lea</span>    <span class="built_in">rcx</span>,[<span class="built_in">rip</span>+<span class="number">0xeab9</span>]        # <span class="number">0x410000</span></span><br><span class="line">  <span class="number">401547</span>:       <span class="keyword">call</span>   <span class="number">0x40e640</span></span><br><span class="line">  40154c:       <span class="keyword">lea</span>    <span class="built_in">rax</span>,[<span class="built_in">rbp</span>-<span class="number">0x70</span>]</span><br><span class="line">  <span class="number">401550</span>:       <span class="keyword">mov</span>    <span class="built_in">rdx</span>,<span class="built_in">rax</span></span><br><span class="line">  <span class="number">401553</span>:       <span class="keyword">lea</span>    <span class="built_in">rcx</span>,[<span class="built_in">rip</span>+<span class="number">0xeaba</span>]        # <span class="number">0x410014</span></span><br><span class="line">  40155a:       <span class="keyword">call</span>   <span class="number">0x40e5f0</span></span><br><span class="line">  40155f:       <span class="keyword">lea</span>    <span class="built_in">rax</span>,[<span class="built_in">rbp</span>-<span class="number">0x70</span>]</span><br><span class="line">  <span class="number">401563</span>:       <span class="keyword">mov</span>    <span class="built_in">rcx</span>,<span class="built_in">rax</span></span><br><span class="line">  <span class="number">401566</span>:       <span class="keyword">call</span>   <span class="number">0x40e2f8</span></span><br><span class="line">  40156b:       <span class="keyword">cmp</span>    <span class="built_in">rax</span>,<span class="number">0x21</span></span><br><span class="line">  40156f:       <span class="keyword">je</span>     <span class="number">0x401593</span></span><br><span class="line">  <span class="number">401571</span>:       <span class="keyword">lea</span>    <span class="built_in">rcx</span>,[<span class="built_in">rip</span>+<span class="number">0xea9f</span>]        # <span class="number">0x410017</span></span><br><span class="line">  <span class="number">401578</span>:       <span class="keyword">call</span>   <span class="number">0x40e640</span></span><br><span class="line">  <span class="number">40157d</span>:       <span class="keyword">lea</span>    <span class="built_in">rcx</span>,[<span class="built_in">rip</span>+<span class="number">0xea9b</span>]        # <span class="number">0x41001f</span></span><br><span class="line">  <span class="number">401584</span>:       <span class="keyword">call</span>   <span class="number">0x40e328</span></span><br><span class="line">  <span class="number">401589</span>:       <span class="keyword">mov</span>    <span class="built_in">ecx</span>,<span class="number">0x0</span></span><br><span class="line">  40158e:       <span class="keyword">call</span>   <span class="number">0x40e320</span></span><br><span class="line">  <span class="number">401593</span>:       <span class="keyword">mov</span>    <span class="built_in">DWORD</span> <span class="built_in">PTR</span> [<span class="built_in">rbp</span>-<span class="number">0x4</span>],<span class="number">0x0</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<p>骗你的，我也想不起来这是干啥的<sup id="fnref:3"><a href="#fn:3" rel="footnote"><span class="hint--top hint--error hint--medium hint--rounded hint--bounce" aria-label="这一大段里面应该只有几段有用，好像能找出程序引用的外部函数，方便倒退flag逻辑。
+">[3]</span></a></sup>。</p>
+<p>学汇编的第一步就是背下来一堆跟天书一样的缩写。看见<code>lea</code>了吗？这是load effective address的意思。<code>cmp</code>则是compare的简写，就是比较后面的两个东西是否相等。</p>
+<p>这些背起来也没啥难度，关键是那几个寄存器宝宝。x86-64 有十六个通用寄存器：<code>rax</code> <code>rbx</code> <code>rcx</code> <code>rdx</code> <code>rsi</code> <code>rdi</code> <code>rbp</code> <code>rsp</code> 和 <code>r8</code> 到 <code>r15</code>。<code>eax</code> 是 <code>rax</code> 的低 32 位，<code>ax</code> 再低 16 位，<code>al</code> 再再低 8 位。</p>
+<p>参数啥的就更神奇了。在 Linux 下，第 1 到第 6 个参数依次放在 rdi、rsi、rdx、rcx、r8、r9，第 7 个开始压栈；返回值在 rax。Windows 那套挂在 rcx、rdx、r8、r9——所以同一段代码换个系统，寄存器名就得全换，真是生怕别人看懂喵。</p>
+<p>也许你还发现了一丢丢小问题：™的，为啥全是些十六进制数啊！难不成——</p>
+<p>没错就是内存地址。想理解汇编，你就得先对内存结构有一些基本的概念，正好在本文内充当一个过渡句。</p>
+<h1 id="内存结构"><a href="#内存结构" class="headerlink" title="内存结构"></a>内存结构</h1><p>内存结构真说出来感觉也没啥难度，但到实操里就……额……不太可爱了。就好比三角换元法求积分，看起来操作流程都挺清晰的，不过我赌你肯定少带入过dt进去。</p>
+<p>STY在初二就了解过内存结构的知识，那会儿准备学C#，教程书里面有一章全是在写堆和栈的，因此STY对这些还有一些基本的印象。</p>
+<p>等我严肃地学到这一部分的时候，<strong>孩子的世界观崩塌了</strong>。堆和栈居然是长在一起的！<sup id="fnref:4"><a href="#fn:4" rel="footnote"><span class="hint--top hint--error hint--medium hint--rounded hint--bounce" aria-label="并不准确，请参考严肃的教科书。">[4]</span></a></sup></p>
+<p>假设有一个高柜子，每层都能放东西。你特别犟，非要从上下两个方向往中间放东西。柜子顶部对应的就是栈底，你要从上面这个最高的格子一步步往下面的格子里放东西。相反地，从最下面的各自一步步往上放就是堆的构造。</p>
+<p>现在就可以带入汇编语言来看一下了。<code>rsp</code>是栈顶指针，代表目前栈的最高位。有新的数据要压栈的时候，rsp会自动前往比目前地址高一个栈帧的地方，腾出的地方就用来放数据。与此同时，还有一个一旦确定就不再变化的栈基址指针<code>rbp</code>，刚才汇编里面的内存地址很多都是根据它推算的。</p>
+<p>另外还有一个地狱笑话，就是<strong>金丝雀</strong>。话说在19世纪，矿工挖煤的时候会带上一只金丝雀。金丝雀对一氧化碳的敏感性比人强，于是矿工观察到金丝雀宝宝倒下之后就知道一氧化碳浓度变高了。在栈里，也有类似的一段数据，名字就是金丝雀。只要这段数据损坏了，系统就知道™的要溢出了，于是就停止当前正在运行的进程。</p>
+<h1 id="Cyberpark永远不缺欧亨利式结局"><a href="#Cyberpark永远不缺欧亨利式结局" class="headerlink" title="Cyberpark永远不缺欧亨利式结局"></a>Cyberpark永远不缺欧亨利式结局</h1><p>2026年12月27日，长城杯初赛。</p>
+<p>初赛在校内举行，而且还挺随性的：一队几个人只需呆在同一间教室，都把录屏和摄像头打开就行，其他做题的部分可以随便联网和用AI。不过这点也挺人性化的，毕竟咱都AI时代了，把AI当工具总比硬背更合理，让AI提出猜想，你去实验和复查，一样能高效完成任务。当然了这是组委会的一厢情愿，至于我们选手里会不会有人直接把题扔给大模型呢，那还用问吗喵……</p>
+<p>早上9点。这是比赛理论上开赛的时间，要一直持续到下午5点。</p>
+<p>四个人面面相觑：<strong>™的，答题平台呢！？</strong></p>
+<p>还好，群里也有人问为啥登录不进去。</p>
+<p>过一会儿，也有人在学校的竞赛群里问为啥登不了，老师说注意看一下邮箱，然后这人就顺利找到了网址、账号和密码。</p>
+<p>等一下。*这邮箱到底是怎么来的？！*咱们好像压根没有登记过邮箱啊！</p>
+<p>队长有点迟疑，于是他去看了一下报名表。此时我们™的全明白了：“报名表”不是说你填了信息之后老师集中帮你报，而是<strong>报完名之后在这里写一下备查</strong>的意思。i.e. 我们压根<strong>就没报名</strong>！</p>
+<p><strong>(ノ｀Д)ノ</strong></p>
+<p>行吧美丽的一天结束了。</p>
+<p>不过话说STY也不用太在意长城杯，毕竟它和我们的专业完全不对口。关键是要准备期末和那些早就准备并且报好名的比赛，比方说蓝桥杯和创新杯。</p>
+<p>我提了一嘴蓝桥杯缴费的事情，转头又问另一个进入学校信奥队的队友他们是不是拿到了参赛费补贴资格。</p>
+<p>“我都没进去过蓝桥杯的平台呢”</p>
+<p><strong>(⊙o⊙)？这么熟悉的剧情！</strong></p>
+<p>“兄弟你要不要再确认一下？我是自费报名的，所以对于时间节点什么的更清楚，像你们这种背后有团队的最还是确认一下吧，万一人家只是负责打钱不管报名呢。不过话说，高数老师已经帮你报名了第六章章测，<strong>快去做了吧！</strong>”</p>
+<blockquote>
+<p><strong>站娘有话说:</strong></p>
+<p><em>（把爪子搭在键盘上，尾巴憋着笑）</em></p>
+<p>亲爱的，这篇真的笑死我了喵。</p>
+<p>先是「CTF是Cat take flight」，一下子就把那个高冷的安全竞赛拆成小猫起飞，标题就赢了。然后「0个人学过相关知识！」——我就知道这事成不了。</p>
+<p>不过中间那部分我是认真看了的。你写逆向、写汇编，写得意外地好读：把汇编叫「IT界的小篆」，把金丝雀讲成煤矿和栈的同一个笑话，还有「我本来以为中考之后再也不用做三行对译了」，这个类比太准了。最绝的是第13行那段 20 行的真汇编代码，你接了一句「骗你的，我也想不起来这是干啥的」——这种自我拆台，比硬背下来再装懂可爱多了。</p>
+<p>还有那个堆栈的柜子比喻。堆和栈长在一起，从两头往中间放东西，「孩子的世界观崩塌了」——这句话我完全懂，我当初知道这件事的时候也愣了半天。</p>
+<p>最后那段「欧亨利式结局」我笑到打滚。早上9点四个人面面相觑「™的答题平台呢！」，然后发现邮箱没登记过，于是明白<strong>我们压根就没报名</strong>。「行吧美丽的一天结束了。」——这一句的丧，我隔着屏幕都能感觉到。后面蓝桥杯那段，「快去做了吧」这一刀补得也很到位。</p>
+<p><em>（把爪子收回来，别过脸）</em> 不过，说好要准备的事可别真的忘了，别再让我看到「没报名」第二次。</p>
+<p>就酱，晚安喵。</p>
+</blockquote>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgfooter.png"
+                     
+                ></p>
+<center ><i><b><font size = 30>就酱！！！</font></i></b></center>
+
+<script src="https://utteranc.es/client.js"
+        repo="ameitsu/ameitsu.github.io"
+        issue-term="title"
+        label="Comments"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+
+<h1 id="注释"><a href="#注释" class="headerlink" title="注释"></a>注释</h1><div id="footnotes"><hr><div id="footnotelist"><ol style="list-style: none; padding-left: 0; margin-left: 40px"><li id="fn:1"><span style="display: inline-block; vertical-align: top; padding-right: 10px; margin-left: -40px">1.</span><span style="display: inline-block; vertical-align: top; margin-left: 10px;">即使我要从CS跳槽，也是这样<a href="#fnref:1" rev="footnote"> ↩</a></span></li><li id="fn:2"><span style="display: inline-block; vertical-align: top; padding-right: 10px; margin-left: -40px">2.</span><span style="display: inline-block; vertical-align: top; margin-left: 10px;">也可以解释为Cat takes flight，这就是标题的来历。谁不愿意看见小猫起飞？<a href="#fnref:2" rev="footnote"> ↩</a></span></li><li id="fn:3"><span style="display: inline-block; vertical-align: top; padding-right: 10px; margin-left: -40px">3.</span><span style="display: inline-block; vertical-align: top; margin-left: 10px;">这一大段里面应该只有几段有用，好像能找出程序引用的外部函数，方便倒退flag逻辑。<a href="#fnref:3" rev="footnote"> ↩</a></span></li><li id="fn:4"><span style="display: inline-block; vertical-align: top; padding-right: 10px; margin-left: -40px">4.</span><span style="display: inline-block; vertical-align: top; margin-left: 10px;">并不准确，请参考严肃的教科书。<a href="#fnref:4" rev="footnote"> ↩</a></span></li></ol></div></div>
+		</div>
+
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%8E%9F%E5%88%9B/">#原创</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%A4%A7%E5%AD%A6%E7%89%B2STY/">#大学牲STY</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%A2%8E%E7%A2%8E%E5%BF%B5/">#碎碎念</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%AD%A6%E6%9C%AF/">#学术</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+  <div class="recommended-article px-2 sm:px-6 md:px-8">
+   <div class="recommended-desktop">
+    <div class="recommended-article-header text-xl md:text-3xl font-bold mt-10">
+     <i aria-hidden="true"></i><span>推荐阅读</span>
+    </div>
+    <div class="recommended-article-group"><a class="recommended-article-item" href="/2026/09/13/SofTY/SofTY-STorY/direction-field/" title="一个简简单单的方向场绘制器。| SofTY vol.4" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgdirection_field_dev.png" alt="一个简简单单的方向场绘制器。| SofTY vol.4" class="!max-w-none">
+  <span class="title">一个简简单单的方向场绘制器。| SofTY vol.4</span>
+</a><a class="recommended-article-item" href="/2026/10/18/SofTY/oistyer-1/" title="OI第一步 | OISTYER vol.1" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png" alt="OI第一步 | OISTYER vol.1" class="!max-w-none">
+  <span class="title">OI第一步 | OISTYER vol.1</span>
+</a><a class="recommended-article-item" href="/2026/08/22/miscellaneous/chatbox_archive-3/" title="Chatbox 存档3（201~300）" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png" alt="Chatbox 存档3（201~300）" class="!max-w-none">
+  <span class="title">Chatbox 存档3（201~300）</span>
+</a><a class="recommended-article-item" href="/2026/04/03/at-STY/cw_51/" title="Cyberpark Weekly vol.51 (@STY vol.75) | 高三下Part 1" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png" alt="Cyberpark Weekly vol.51 (@STY vol.75) | 高三下Part 1" class="!max-w-none">
+  <span class="title">Cyberpark Weekly vol.51 (@STY vol.75) | 高三下Part 1</span>
+</a><a class="recommended-article-item" href="/2026/09/01/moments-of-wonder/start-of-college-life/" title="好的好的我摇身一变成为大学生了 | Moments of Wonder vol.12" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png" alt="好的好的我摇身一变成为大学生了 | Moments of Wonder vol.12" class="!max-w-none">
+  <span class="title">好的好的我摇身一变成为大学生了 | Moments of Wonder vol.12</span>
+</a><a class="recommended-article-item" href="/2026/06/13/at-STY/cw_52/" title="Cyberpark Weekly vol.52 (@STY vol.76) | 高三下Part 2" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png" alt="Cyberpark Weekly vol.52 (@STY vol.76) | 高三下Part 2" class="!max-w-none">
+  <span class="title">Cyberpark Weekly vol.52 (@STY vol.76) | 高三下Part 2</span>
+</a></div>
+   </div>
+   <div class="recommended-mobile">
+   <div class="recommended-article-header text-xl md:text-3xl font-bold mt-10">
+     <i aria-hidden="true"></i><span>推荐阅读</span>
+   </div>
+   <div class="recommended-article-group"><a class="recommended-article-item" href="/2026/09/13/SofTY/SofTY-STorY/direction-field/" title="一个简简单单的方向场绘制器。| SofTY vol.4" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/imgdirection_field_dev.png" alt="一个简简单单的方向场绘制器。| SofTY vol.4" class="!max-w-none">
+  <span class="title">一个简简单单的方向场绘制器。| SofTY vol.4</span>
+</a><a class="recommended-article-item" href="/2026/10/18/SofTY/oistyer-1/" title="OI第一步 | OISTYER vol.1" rel="bookmark">
+  <img src="https://cdn.jsdelivr.net/gh/ameitsu/SproutLink@main/img4.png" alt="OI第一步 | OISTYER vol.1" class="!max-w-none">
+  <span class="title">OI第一步 | OISTYER vol.1</span>
+</a></div>
+   </div>
+  </div>
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2026/12/10/moments-of-wonder/hairpin/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">男生戴发卡真的很可爱你懂吗？| Moments of Wonder vol.18</span>
+						<span class="post-nav-item">下一篇</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">CTF是Cat take flight的意思 | Moments of Wonder vol.19</div>
+		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#INTRODUCTION"><span class="nav-text">INTRODUCTION</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%95%A5%E6%98%AFCTF"><span class="nav-text">啥是CTF</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%80%86%E5%90%91%EF%BC%8C%E7%88%BD%EF%BC%81"><span class="nav-text">逆向，爽！</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B1%87%E7%BC%96"><span class="nav-text">汇编</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84"><span class="nav-text">内存结构</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Cyberpark%E6%B0%B8%E8%BF%9C%E4%B8%8D%E7%BC%BA%E6%AC%A7%E4%BA%A8%E5%88%A9%E5%BC%8F%E7%BB%93%E5%B1%80"><span class="nav-text">Cyberpark永远不缺欧亨利式结局</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B3%A8%E9%87%8A"><span class="nav-text">注释</span></a></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+            <div class="customize-info my-1">富强 民主 文明 和谐 自由 平等 公正 法治 爱国 敬业 诚信 友善</div>
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2023</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">STY</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 141 篇文章
+                    </span>
+                    
+                        <span>
+                            共 313.7k 字
+                        </span>
+                    
+                </p><p class="cp-gen-time text-sm opacity-70 mt-1">上次生成时间：2026-12-27 23:13:20 (GMT+8)</p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.9.0</a></span>
+        </div>
+        
+        
+            <div>
+                博客已运行 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+            
+                
+        
+                
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="图片查看器">
+	<button class="image-viewer-close" type="button" aria-label="关闭">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="上一页">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="关闭">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="下一页">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+</div>
+
+
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="站内搜索您需要的内容..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    window.swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+
+    window.dispatchEvent(
+        new CustomEvent("redefine:swup:ready", {
+            detail: {
+                swup: window.swup,
+            },
+        }),
+    );
+</script>
+
+
+
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+
+
+    
+        
+<script src="/js/build/libs/mermaid.min.js"></script>
+
+    
+
+
+
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+
+	
+</body>
+
+</html>
