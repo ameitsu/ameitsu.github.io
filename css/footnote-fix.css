@@ -1,0 +1,17 @@
+/* ============================================================
+   脚注样式修补
+   hexo-reference 的脚注自带编号与 <hr>；Redefine 的 markdown-body
+   又给 h1 加下边框、给 li 加 decimal marker，导致双线 / 双号。
+   ============================================================ */
+
+/* h1 自带的 border-bottom 已经是分隔线，去掉脚注区多出来的 <hr> */
+.markdown-body #footnotes > hr {
+  display: none;
+}
+
+/* hexo-reference 已经手写了 1. 2. 3.，关掉主题给 li 的 decimal marker；
+   同时收回主题给 li 加的 margin-left: 20px，保留插件 -40px 的编号对齐。 */
+.markdown-body #footnotes > #footnotelist > ol > li {
+  list-style: none;
+  margin-left: 0;
+}
